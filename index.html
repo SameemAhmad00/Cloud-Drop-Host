@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudDrop Host — Instant Static Web Hosting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>CloudDrop<strong>Host</strong></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#deploy-studio">Deploy Studio</a>
+      <a href="#hosted-sites">My Sites (<span id="site-count">0</span>)</a>
+      <a href="#features">Infrastructure</a>
+    </nav>
+    <button class="btn-primary small" onclick="scrollToDeploy()">+ New Deployment</button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="badge">⚡ Edge-Ready Static Hosting • Zero Config</div>
+      <h1>Apni Website Ko Seconds Mein <span class="gradient-text">Live Host</span> Karein</h1>
+      <p>
+        HTML, CSS, aur JavaScript files upload karein ya live code editor mein likhein. Turant live preview, custom subdomain simulation, aur downloadable production bundle paayein.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToDeploy()">Start Hosting Free</button>
+        <button class="btn-secondary" onclick="loadSampleTemplate()">Load Sample Portfolio</button>
+      </div>
+      <div class="stats-bar">
+        <div class="stat">
+          <strong>99.99%</strong>
+          <span>Uptime SLA</span>
+        </div>
+        <div class="stat">
+          <strong>&lt; 25ms</strong>
+          <span>Global Latency</span>
+        </div>
+        <div class="stat">
+          <strong>Free SSL</strong>
+          <span>Auto HTTPS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Deployment Studio -->
+    <section id="deploy-studio" class="studio-section">
+      <div class="section-header">
+        <h2>Live Deployment Studio</h2>
+        <p>Project ka naam dein, code paste/upload karein, aur <strong>Deploy Live</strong> dabayein.</p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Editor Panel -->
+        <div class="glass-panel editor-panel">
+          <div class="panel-top">
+            <div class="input-group">
+              <input type="text" id="site-name" placeholder="project-name (e.g. my-portfolio)" value="demo-site" />
+              <span class="domain-suffix">.clouddrop.app</span>
+            </div>
+            <label class="upload-btn">
+              📁 Upload .html
+              <input type="file" id="file-upload" accept=".html,.htm" hidden />
+            </label>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="html">index.html</button>
+            <button class="tab" data-tab="css">style.css</button>
+            <button class="tab" data-tab="js">script.js</button>
+          </div>
+
+          <textarea id="code-html" class="code-box active" spellcheck="false" placeholder="Write HTML here..."></textarea>
+          <textarea id="code-css" class="code-box" spellcheck="false" placeholder="Write CSS here..."></textarea>
+          <textarea id="code-js" class="code-box" spellcheck="false" placeholder="Write JavaScript here..."></textarea>
+
+          <div class="panel-footer">
+            <button class="btn-secondary" onclick="runPreview()">▶ Refresh Preview</button>
+            <button class="btn-primary" onclick="deploySite()">🚀 Deploy & Save Site</button>
+          </div>
+        </div>
+
+        <!-- Live Preview Browser -->
+        <div class="glass-panel preview-panel">
+          <div class="browser-bar">
+            <div class="dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="url-bar" id="live-url">https://demo-site.clouddrop.app</div>
+            <button class="icon-btn" title="Open in New Tab" onclick="openInNewTab()">↗</button>
+          </div>
+          <iframe id="preview-frame" title="Live Site Preview" sandbox="allow-scripts allow-modals"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted Sites Dashboard -->
+    <section id="hosted-sites" class="sites-section">
+      <div class="section-header">
+        <h2>Hosted Deployments</h2>
+        <p>Aapke browser storage mein saved aur active websites.</p>
+      </div>
+      <div id="sites-grid" class="sites-grid"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="feature-card glass-panel">
+        <h3>⚡ Instant Rollouts</h3>
+        <p>Code change karte hi bina build wait ke live render aur single-file export ready.</p>
+      </div>
+      <div class="feature-card glass-panel">
+        <h3>🔒 Sandboxed Security</h3>
+        <p>Har deployed preview isolated environment mein run hota hai taaki host safe rahe.</p>
+      </div>
+      <div class="feature-card glass-panel">
+        <h3>📦 One-Click Export</h3>
+        <p>Apne combined HTML/CSS/JS project ko single production HTML file mein download karein.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CloudDrop Host • Static Edge Hosting Platform</p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
